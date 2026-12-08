@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adem.gift</title>
+<meta name="claude:search" content="صفحة هدية تفاعلية بالعربية لشخص واحد: ترحيب ثم سبعة أسئلة مفتوحة عن العلاقة بين شخصين تُكتب إجاباتها بحرية، وتنتهي برسالة حب شعرية على خلفية وردية مع قلوب متطايرة. ألوانها سماوي وأبيض. تشبه مواقع الرسائل والاختبارات الرومانسية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#7ecbea;--sky-d:#2a7fa6;--ink:#1f4458;--pink-d:#d6336c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#e9f8ff,#ffffff 60%,#d9f1fb);min-height:100vh;transition:background .8s;overflow-x:hidden}
+body.love{background:linear-gradient(160deg,#ffe3ee,#ffd1e1 50%,#ffc2d8);color:#7a1d45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:540px;background:#fff;border-radius:28px;padding:36px 28px;box-shadow:0 12px 40px rgba(42,127,166,.15);text-align:center}
+.brand{font-weight:800;letter-spacing:.5px;color:var(--sky-d);font-size:15px;margin:0 0 18px;direction:ltr}
+h1{font-size:32px;line-height:1.5;margin:0 0 12px;font-weight:800}
+p.sub{font-size:18px;line-height:1.8;margin:0 0 26px;color:#3b6178}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;padding:14px 34px;min-height:48px;border-radius:999px;background:var(--sky-d);color:#fff;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){background:#1f6585;transform:translateY(-2px)}
+.btn:disabled{background:#b8d6e3;cursor:not-allowed}
+.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.screen[hidden]{display:none}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+<main class="stage">
+  <section class="card screen" id="intro">
+    <p class="brand">adem.gift</p>
+    <h1>مرحبا يا أميرة قلبي الجميلة 💗</h1>
+    <p class="sub">هذه الصفحة صُنعت لكِ وحدك.<br>أجيبي عن بعض الأسئلة عن علاقتنا، وفي النهاية ستجدين مفاجأة.</p>
+    <button class="btn" id="start" type="button">ابدئي</button>
+  </section>
+
+  <section class="card screen" id="quiz" hidden>
+    <p class="brand">adem.gift</p>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <p class="count" id="count"></p>
+    <h2 id="q"></h2>
+    <label class="sr" for="ans">اكتبي إجابتك</label>
+    <textarea id="ans" rows="4" maxlength="600" placeholder="اكتبي هنا..."></textarea>
+    <button class="btn" id="next" type="button" disabled>التالي</button>
+    <p class="react" id="react" aria-live="polite"></p>
+  </section>
+
+  <section class="card screen love-card" id="final" hidden>
+    <p class="poem">
+      لو كان للحب سماء لكنتِ أنتِ قمرها<br>
+      ولو كان للحنين صوت لكان اسمي يناديكِ في كل قصيدة<br>
+      ولو خُيّرت بين ألف حياة لاخترت تلك التي تجمعني بكِ<br>
+      ولو لمرة واحدة وإلى الأبد
+    </p>
+    <p class="sign">حبيبتي نور ضلامي غادة 🫶🏻</p>
+    <div class="send" id="send" hidden>
+      <p id="sendNote"></p>
+      <button class="btn pinkbtn" id="copy" type="button" hidden>نسخ إجاباتي لإرسالها له 💌</button>
+    </div>
+  </section>
+</main>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<style>
+.bar{height:8px;background:#e3f4fb;border-radius:99px;overflow:hidden;margin:0 0 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--sky-d));border-radius:99px;transition:width .4s}
+.count{margin:0 0 14px;font-size:15px;color:#4f7489}
+h2{font-size:24px;line-height:1.6;margin:0 0 18px;font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+textarea{width:100%;font:inherit;font-size:18px;line-height:1.7;padding:14px 16px;border-radius:16px;border:2px solid #cfeaf6;background:#f6fcff;color:var(--ink);resize:vertical;min-height:120px;margin:0 0 16px}
+textarea:focus{border-color:var(--sky)}
+.react{min-height:28px;margin:18px 0 0;font-size:18px;font-weight:700;line-height:1.7;color:var(--sky-d)}
+.love-card{background:rgba(255,255,255,.88);box-shadow:0 14px 44px rgba(214,51,108,.25);position:relative;z-index:2}
+.poem{font-size:21px;line-height:2.2;margin:0 0 20px;color:#7a1d45;font-weight:500}
+.sign{font-size:24px;font-weight:800;margin:0;color:var(--pink-d)}
+.send{margin-top:24px;padding-top:18px;border-top:1px dashed #f3a9c4}
+.send p{margin:0 0 12px;font-size:16px;line-height:1.8;color:#8a3b5c}
+.pinkbtn{background:var(--pink-d)}
+.pinkbtn:hover:not(:disabled){background:#b32658}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.85}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+@media (max-width:420px){h1{font-size:26px}h2{font-size:21px}.poem{font-size:18px}}
+</style>
+<script>
+(function(){
+  // الأسئلة والردود قابلة للتعديل
+  var QUESTIONS=[
+    {q:"ما أكثر شيء تحبينه في علاقتنا؟",r:"كلامك يسعدني أكثر مما تتخيلين 🩵"},
+    {q:"ما أجمل الصفات التي تحبينها فيّ؟",r:"أحاول دائمًا أن أكون أهلًا لهذه النظرة الجميلة 🤍"},
+    {q:"ماذا تنصحينني في آخر أيام 2026؟",r:"نصيحتك أخذتها على محمل الحب والجد 💗"},
+    {q:"ما الأغنية التي تذكّرك بي؟",r:"سأسمعها الليلة وأفكر فيكِ 🎶"},
+    {q:"ما أجمل ذكرى تتمنين أن نصنعها معًا؟",r:"أعدك أن نصنعها يومًا ما، بل أجمل منها 🩵"},
+    {q:"ما معنى الحب الحقيقي بالنسبة لك؟",r:"بهذا المعنى بالضبط أحبك 💗"},
+    {q:"لو طلبت منك وصف علاقتنا بثلاث كلمات، ماذا ستقولين؟",r:"ثلاث كلمات تكفي لتجعلني أبتسم طوال اليوم 🤍"}
+  ];
+  var i=0, answers=[], db=null, queue=Promise.resolve(), saved=false;
+  var $=function(id){return document.getElementById(id)};
+  var intro=$('intro'),quiz=$('quiz'),fin=$('final'),ans=$('ans'),next=$('next');
+
+  // حفظ الإجابات عند توفر قاعدة البيانات (تحتاج أن يكون الزائر مسجّل الدخول)
+  var dbReady=Promise.resolve(null);
+  try{
+    if(window.claude&&window.claude.use){
+      dbReady=window.claude.use('db').then(function(d){db=d;return d}).catch(function(){return null});
+    }
+  }catch(e){}
+
+  function persist(){
+    var snap=answers.map(function(a,k){return {q:QUESTIONS[k].q,a:a}});
+    queue=queue.then(function(){
+      return dbReady.then(function(d){
+        if(!d) return;
+        return d.doc('answers/ghada').set({items:snap,done:snap.length===QUESTIONS.length,updatedAt:Date.now()}).then(function(){saved=true}).catch(function(){saved=false});
+      });
+    });
+    return queue;
+  }
+
+  function show(el){[intro,quiz,fin].forEach(function(s){s.hidden=(s!==el)});el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+
+  function render(){
+    $('count').textContent='السؤال '+(i+1)+' من '+QUESTIONS.length;
+    $('fill').style.width=(i/QUESTIONS.length*100)+'%';
+    $('q').textContent=QUESTIONS[i].q;
+    $('react').textContent='';
+    ans.value=''; ans.disabled=false; next.disabled=true;
+    next.textContent=(i===QUESTIONS.length-1)?'إرسال 💌':'التالي';
+    ans.focus();
+  }
+
+  ans.addEventListener('input',function(){next.disabled=!ans.value.trim()});
+
+  next.addEventListener('click',function(){
+    var v=ans.value.trim(); if(!v) return;
+    answers.push(v); persist();
+    next.disabled=true; ans.disabled=true;
+    $('fill').style.width=((i+1)/QUESTIONS.length*100)+'%';
+    $('react').textContent=QUESTIONS[i].r;
+    setTimeout(function(){
+      i++;
+      if(i<QUESTIONS.length){render()}else{finale()}
+    },2200);
+  });
+
+  function heart(){
+    var h=document.createElement('span');
+    h.className='heart';
+    h.textContent=['💗','💖','🩵','🤍','💕'][Math.floor(Math.random()*5)];
+    h.style.left=Math.random()*100+'%';
+    h.style.fontSize=(16+Math.random()*28)+'px';
+    h.style.animationDuration=(5+Math.random()*5)+'s';
+    $('hearts').appendChild(h);
+    setTimeout(function(){h.remove()},11000);
+  }
+
+  function summary(){
+    return 'إجابات غادة 💗\n\n'+answers.map(function(a,k){return (k+1)+'. '+QUESTIONS[k].q+'\n'+a}).join('\n\n');
+  }
+
+  function finale(){
+    document.body.classList.add('love');
+    show(fin);
+    for(var k=0;k<18;k++){setTimeout(heart,k*120)}
+    setInterval(heart,450);
+    var timeout=new Promise(function(r){setTimeout(r,6000)});
+    Promise.race([queue,timeout]).then(function(){
+      $('send').hidden=false;
+      if(saved){
+        $('sendNote').textContent='وصلت إجاباتك إليه 💗';
+      }else{
+        $('sendNote').textContent='لم أستطع إرسال إجاباتك تلقائيًا، فانسخيها وأرسليها له بنفسك 💌';
+        $('copy').hidden=false;
+      }
+    });
+  }
+
+  $('copy').addEventListener('click',function(){
+    var t=summary(), b=$('copy');
+    function ok(){b.textContent='تم النسخ، الصقيها في رسالة له ✅'}
+    function fail(){
+      var ta=document.createElement('textarea');ta.value=t;ta.style.minHeight='160px';
+      b.insertAdjacentElement('afterend',ta);b.textContent='انسخي النص أدناه يدويًا';
+    }
+    try{navigator.clipboard.writeText(t).then(ok,fail)}catch(e){fail()}
+  });
+
+  $('start').addEventListener('click',function(){show(quiz);render()});
+})();
+</script>
+</body>
+</html>
